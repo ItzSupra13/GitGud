@@ -8,9 +8,9 @@ export default clerkMiddleware(async (auth, req) => {
     if (!userId && !isPublicRoute(req)) {
         await auth.protect()
     }
-    if (userId && req.nextUrl.pathname === "/") {
-        return NextResponse.redirect(new URL("/sync-user", req.url));
-    }
+    // if (userId && req.nextUrl.pathname === "/") {
+    //     return NextResponse.redirect(new URL("/sync-user", req.url));
+    // }
     return NextResponse.next();
 
 })
